@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f2f5fa"><title>Numbrix — Offline Puzzle</title>
+<link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
+</head>
+<body>
+<main class="app">
+  <header class="top"><div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M12 13h23v22H13" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><circle cx="12" cy="13" r="6" fill="#55d7ef"/><circle cx="13" cy="35" r="6" fill="#55d7ef"/><path d="M12 23h12" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/></svg></div><div><h1>Numbrix<span>.</span></h1><p>Connect consecutive numbers. Fill the board.</p></div></div><span class="offline"><i></i> Offline ready</span></header>
+  <section class="game-card" aria-label="Numbrix game">
+    <div class="mode-row"><div class="mode-group" role="group" aria-label="Difficulty"><button class="mode" data-mode="easy">Easy</button><button class="mode" data-mode="medium">Medium</button><button class="mode" data-mode="hard">Hard</button></div><button id="new" class="new"><svg viewBox="0 0 24 24"><path d="M3 7h3c5 0 7 10 12 10h3m-4-4 4 4-4 4M3 17h3c1.5 0 2.7-1 3.7-2.4M14 9c1.2-1.3 2.4-2 4-2h3m-4-4 4 4-4 4"/></svg> New puzzle</button></div>
+    <div class="stats"><div><span class="stat-label">Board</span><strong id="size">5 × 5</strong></div><div><span class="stat-label">Numbers</span><strong id="pairs">0 / 25</strong></div><div class="fill-stat"><span class="stat-label">Filled <strong id="fill">0%</strong></span><div class="meter" role="progressbar" aria-label="Cells filled" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="meter-fill"></div></div></div></div>
+    <div class="board-shell"><div id="board" class="board" role="grid" aria-label="Numbrix puzzle board"><div id="cells" class="cells"></div></div></div>
+    <div class="entry" aria-label="Number entry"><div class="entry-number"><label for="number">Number</label><input id="number" type="number" inputmode="numeric" min="1" max="25" value="2" aria-label="Number to place"></div><button id="prev-number" class="entry-step" title="Previous missing number" aria-label="Previous missing number">‹</button><button id="next-number" class="entry-step" title="Next missing number" aria-label="Next missing number">›</button><button id="place" class="entry-place">Place</button><button id="erase" class="entry-step">Erase</button><button id="check" class="entry-step">Check</button></div>
+    <div class="tools" role="group" aria-label="Puzzle controls">
+      <button id="undo" class="tool undo"><svg viewBox="0 0 24 24"><path d="m9 5-6 6 6 6M3 11h11a6 6 0 0 1 6 6"/></svg>Undo</button>
+      <button id="hint" class="tool hint"><svg viewBox="0 0 24 24"><path d="M9 18h6m-5 4h4M8 14a7 7 0 1 1 8 0c-1 .8-1 1.5-1 2h-6c0-.5 0-1.2-1-2Z"/></svg>Hint</button>
+      <button id="reset" class="tool reset"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.7 7M3 4v7h7"/></svg>Reset</button>
+      <button id="theme" class="tool neutral" aria-label="Toggle dark mode" title="Toggle dark mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span>Theme</span></button>
+      <button id="sound" class="tool neutral" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3m13 0a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg><span>Sound</span></button>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite">Select an empty square and place a number.</p>
+    <div id="win" class="win" hidden><div class="win-icon">✓</div><div><strong>Puzzle complete!</strong><span>All numbers form a continuous path.</span></div><button id="again">Play again</button></div>
+  </section>
+  <footer><details><summary>How to play</summary><p>Fill every square with the numbers 1 through the board size squared. Consecutive numbers must touch horizontally or vertically, never diagonally. Blue squares are fixed clues. Select an empty square and enter a number using the number field or keyboard, then press Place or Enter. The arrow buttons cycle through missing numbers. Select a clue to suggest the next missing number after it. Erase removes your selected entry; Check highlights incorrect entries. Hint fills one correct square. Arrow keys move between cells; Delete or Backspace erases an entry. Reset clears this puzzle, while New puzzle creates another.</p></details><span>No levels. No timer. Just puzzles.</span></footer>
+</main>
+</body></html>
